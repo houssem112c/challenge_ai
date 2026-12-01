@@ -46,6 +46,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       timestamp: new Date().toISOString(),
       path: request.originalUrl ?? request.url,
       method: request.method,
+      requestId,
       reason: typeof message === 'string'
         ? message
         : (message as { message?: unknown }).message ?? 'Request failed',
