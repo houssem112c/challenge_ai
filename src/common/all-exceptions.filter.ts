@@ -41,6 +41,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
       ].join('\n'),
     );
 
+    response.setHeader('x-request-id', String(requestId));
+
     response.status(status).json({
       statusCode: status,
       timestamp: new Date().toISOString(),
